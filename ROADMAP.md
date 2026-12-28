@@ -4,6 +4,18 @@ The current delivery target is a CPU reference path plus a measured resident
 CUDA model path, with native compilation, OpenMP parallelism, SIMD directives,
 and reproducible benchmark tooling.
 
+## Role in the stack
+
+By the [architecture](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md) a model server is a service whose weights and conversation states are values.
+FortAI is our implementation. Other servers, such as llama.cpp, vLLM and MLX, run beside it as programs of their own behind the same interface and are never part of it.
+
+| Work | Done when |
+| --- | --- |
+| Weights read by hash from the store of [dat](https://github.com/lazy-fortran/dat) | several machines start a model without a copy by hand |
+| State of a conversation written and read as a value with its cost | a conversation goes on at another machine without reading its text again |
+| Reading the text on one machine, writing the answer on another, state moved layer by layer | the pair is faster than the better machine alone, or the split is dropped |
+| Metal backend in a worker on macOS | the same logits oracle as for CUDA passes |
+
 ## CPU path
 
 | ID | Work | Status | Acceptance |
