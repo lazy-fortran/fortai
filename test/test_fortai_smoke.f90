@@ -163,10 +163,31 @@ contains
             call require(maxval(abs(samples - expected)) < 1.0e-6_real32, &
                 'native WAV PCM16 normalization', failures)
         end if
+        ! Every second sample at 32 kHz, the means in between at 8 kHz.
+        call wav_put_u32(raw, 25, 32000_int32)
+        call whisper_wav_decode(raw, samples, stat)
+        call require_samples(samples, [-1.0_real32, 0.0_real32], stat, 'native WAV from 32 kHz', failures)
+        call wav_put_u32(raw, 25, 8000_int32)
+        call whisper_wav_decode(raw, samples, stat)
+        call require_samples(samples, [-1.0_real32, -0.75_real32, -0.5_real32, -0.25_real32, 0.0_real32, &
+            0.25_real32, 0.5_real32], stat, 'native WAV from 8 kHz', failures)
+        call wav_put_u32(raw, 25, 16000_int32)
         call wav_put_u16(raw, 21, 3_int32)
         call whisper_wav_decode(raw, samples, stat)
         call require(.not. stat%is_ok(), 'native WAV rejects non-PCM codec', failures)
     end subroutine test_whisper_wav
+
+    subroutine require_samples(samples, wanted, stat, message, failures)
+        real(real32), intent(in) :: samples(:), wanted(:)
+        type(status_t), intent(in) :: stat
+        character(len=*), intent(in) :: message
+        integer, intent(inout) :: failures
+
+        call require(stat%is_ok(), message//': status', failures)
+        call require(size(samples) == size(wanted), message//': count', failures)
+        if (size(samples) /= size(wanted)) return
+        call require(maxval(abs(samples - wanted)) < 1.0e-6_real32, message//': values', failures)
+    end subroutine require_samples
 
     subroutine test_whisper_token_ids(failures)
         integer, intent(inout) :: failures

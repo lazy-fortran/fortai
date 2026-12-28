@@ -172,6 +172,7 @@ contains
             call stat%set(FORTAI_INVALID, 'resampled audio exceeds the native audio limit')
             return
         end if
+        deallocate(samples)
         allocate(samples(int(output_frames, int32)))
         do next_frame = 0_int64, output_frames - 1_int64
             source_position = real(next_frame, real64) * ratio
