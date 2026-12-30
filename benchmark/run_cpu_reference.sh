@@ -23,9 +23,9 @@ worktree_digest=$(printf '%s\n' "$digest_output" | sed -n 's/^worktree_digest=//
 
 (cd "$root_dir" && fo build --flag "$native_flags" && \
     env OMP_NUM_THREADS="$OMP_NUM_THREADS" OMP_PROC_BIND="$OMP_PROC_BIND" \
-        OMP_PLACES="$OMP_PLACES" fo exec --no-build fortai_bench_cpu_matvec \
+        OMP_PLACES="$OMP_PLACES" fo run fortai_bench_cpu_matvec \
         "$rows" "$cols" "$repeats") >"$raw_file"
-fortai_executable=$(readlink -f "$root_dir/build/fo/app/fortai_bench_cpu_matvec")
+fortai_executable=$(readlink -f "$root_dir/build/fo/bin/fortai_bench_cpu_matvec")
 if [[ ! -x "$fortai_executable" ]]; then
     echo "FortAI CPU benchmark executable not found: $fortai_executable" >&2
     exit 1
