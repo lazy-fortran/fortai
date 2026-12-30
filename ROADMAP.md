@@ -15,7 +15,7 @@ FortAI is our implementation. Other servers, such as llama.cpp, vLLM and MLX, ru
 | State of a conversation written and read as a value with its cost | a conversation goes on at another machine without reading its text again |
 | Reading the text on one machine, writing the answer on another, state moved layer by layer | the pair is faster than the better machine alone, or the split is dropped |
 | Metal backend in a worker on macOS | the same logits oracle as for CUDA passes |
-| Kernels in Fortran with `do concurrent`: quantised product for one and several vectors, attention, norms, recurrent step. Through ffc and [fortgpu](https://github.com/lazy-fortran/fortgpu) they run without CUDA, natively in FortOS | the CPU oracle passes on an Intel HD 620, and the times of GPU and processor are published, whichever is faster |
+| Kernels in Fortran with `do concurrent`: quantised product for one and several vectors, attention, norms, recurrent step. Through ffc they run without CUDA, natively in FortOS | the CPU oracle passes on an Intel HD 620, and the times of GPU and processor are published, whichever is faster |
 | Service [in FortOS](docs/service.md) without Linux | two users at once, and the server is killed and replaced while others write |
 
 ## CPU path

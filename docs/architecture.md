@@ -67,7 +67,7 @@ and error propagation. Unsupported features return an explicit status.
 | 8 | multimodal vision path | image and text parity tests |
 | 9 | HIP backend | ROCm correctness and benchmark provenance |
 | 10 | SYCL backend | Intel device correctness and benchmark provenance |
-| 11 | kernels in Fortran on [fortgpu](https://github.com/lazy-fortran/fortgpu), Intel and NVIDIA | CPU oracle passes on named devices |
+| 11 | kernels in Fortran, Intel and NVIDIA | CPU oracle passes on named devices |
 | 12 | TinyGPU NVIDIA on macOS | native integration with explicit external bridge |
 
 The project will use the fastest validated candidate for a named model,
