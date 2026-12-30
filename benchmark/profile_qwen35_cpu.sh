@@ -63,7 +63,7 @@ link_flags="${native_flags} -L${ggml_prefix}/lib -Wl,-rpath,${ggml_prefix}/lib -
 } >"$profile_dir/provenance.txt"
 
 (cd "$root_dir" && fo build --flag "$link_flags") >"$profile_dir/build.log"
-run=(fo exec --no-build --cwd "$root_dir" fortai_cpu_run "$model_path" "$token_id" "$steps" "$context")
+run=("$root_dir/build/fo/bin/fortai_cpu_run" "$model_path" "$token_id" "$steps" "$context")
 events="task-clock,context-switches,cpu-migrations,cycles,instructions,branches,branch-misses,cache-references,cache-misses"
 perf_delay_args=()
 if [[ "$delay_ms" != 0 ]]; then

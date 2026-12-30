@@ -130,7 +130,7 @@ fi
 llama_record="$root_dir/.provenance/records/llama.cpp.txt"
 
 # Run FortAI before starting llama.cpp so the measurements do not compete.
-fortai_executable="$root_dir/build/fo/app/fortai_cpu_run"
+fortai_executable="$root_dir/build/fo/bin/fortai_cpu_run"
 (cd "$root_dir" && fo build --flag "$link_flags" && \
     env OMP_NUM_THREADS="$OMP_NUM_THREADS" OMP_PROC_BIND="$OMP_PROC_BIND" \
         OMP_PLACES="$OMP_PLACES" FORTAI_EXCLUDE_PROMPT=1 \

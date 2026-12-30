@@ -124,7 +124,7 @@ fi
 } >"$profile_dir/provenance.txt"
 
 (cd "$root_dir" && fo build --flag "$link_flags") >"$profile_dir/fortai-build.log"
-run=(fo exec --no-build --cwd "$root_dir" fortai_cpu_run "$model_path" "$token_id" "$steps" "$context")
+run=("$root_dir/build/fo/bin/fortai_cpu_run" "$model_path" "$token_id" "$steps" "$context")
 
 env OMP_NUM_THREADS="$OMP_NUM_THREADS" OMP_PROC_BIND="$OMP_PROC_BIND" OMP_PLACES="$OMP_PLACES" \
     "${perf_cmd[@]}" stat "${fortai_perf_delay_args[@]}" -x, -e "$events" -o "$profile_dir/fortai-perf-stat.csv" -- \

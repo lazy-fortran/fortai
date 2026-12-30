@@ -35,7 +35,7 @@ worktree_digest=$(printf '%s\n' "$digest_output" | sed -n 's/^worktree_digest=//
 
 (cd "$root_dir" && fo build --flag "$native_flags" && \
     env OMP_NUM_THREADS="$OMP_NUM_THREADS" OMP_PROC_BIND="$OMP_PROC_BIND" \
-        OMP_PLACES="$OMP_PLACES" fo exec --no-build fortai_cpu_run \
+        OMP_PLACES="$OMP_PLACES" fo run fortai_cpu_run \
         "$model_path" "$token_id" "$steps" "$context") >"$raw_file"
 
 MODEL_PATH="$model_path" TOKEN_ID="$token_id" STEPS="$steps" CONTEXT="$context" \
